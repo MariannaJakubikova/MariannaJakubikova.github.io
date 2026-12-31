@@ -65,9 +65,6 @@ ul { list-style: none; }
 .detail .ram .snimka { width: 100%; height: 100%; display: flex; justify-content: center; }
 .detail .ram .snimka img { width: 100%; height: 100%; object-fit: contain; }
 .detail .ram .nahrada { width: auto; height: 100%; aspect-ratio: 4 / 5; max-width: 100%; }
-/* About: malá fotka, hore v jednej línii s menom */
-.o-mne .ram { top: 128px; height: 34vh; transform: translateX(-50%); }
-.o-mne .snimka img { object-position: top; }
 .klik { position: absolute; top: 0; bottom: 0; width: 50%; }
 .klik.vl { left: 0; cursor: w-resize; }
 .klik.vp { right: 0; cursor: e-resize; }
@@ -91,11 +88,27 @@ ul { list-style: none; }
   .bez-fotiek .texty, .o-mne .texty { display: block; padding-top: 6px; }
   .popis p { max-width: none; }
   .detail .ram { top: auto; bottom: 54px; transform: translateX(-50%); width: calc(100vw - 32px); height: 48vh; }
-  /* About na mobile: malá fotka pod textom, zarovnaná vľavo */
-  .o-mne { padding: 100px var(--pad) var(--pad); overflow-y: auto; }
-  .o-mne .popis, .o-mne .ram { position: static; transform: none; width: auto; }
-  .o-mne .ram { height: 27vh; margin-top: 24px; }
-  .o-mne .snimka img { object-position: left top; }
+}
+/* ============ ABOUT ============
+   Základ (B): fotka a text ako dvojica v strede, text končí v línii so spodkom fotky.
+   Na skúšku (C): adresa s ?about=c – text vľavo, fotka vpravo široká ako menu. */
+.o-mne .popis, .o-mne .ram { position: static; transform: none; width: auto; height: auto; max-height: none; }
+.o-mne .snimka, .o-mne .snimka img { height: auto; }
+.o-mne .popis .sek { display: none; }
+@media (min-width: 721px) {
+  .o-mne { display: grid; grid-template-columns: min(320px, 44vh) 300px; gap: 24px; justify-content: center; align-content: center; align-items: end; padding-top: 6vh; }
+  .o-mne .popis { grid-area: 1 / 2; }
+  .o-mne .ram { grid-area: 1 / 1; }
+  .o-mne .popis p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .o-mne.vpravo { grid-template-columns: 300px var(--menu, 268px); justify-content: space-between; align-content: start; align-items: start; padding: 96px var(--pad) 0; }
+  .o-mne.vpravo .popis { grid-area: 1 / 1; }
+  .o-mne.vpravo .ram { grid-area: 1 / 2; }
+}
+@media (max-width: 720px) {
+  .o-mne { display: flex; flex-direction: column; padding: 100px var(--pad) var(--pad); overflow-y: auto; }
+  .o-mne .ram { order: -1; width: 62%; flex: none; margin: auto 0 18px; }
+  .o-mne .popis { flex: none; }
+  .o-mne.vpravo .ram { order: 1; margin: 24px 0 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -183,7 +196,7 @@ function detail(p) {
   aktualna = { ...p, fotky }; index = 0;
   const text = p.text.split(/\n\s*\n/).filter(t => t.trim()).map(t => `<p>${bezp(t.trim())}</p>`).join("");
   obsah.innerHTML = `
-    <section class="stranka detail${fotky.length ? "" : " bez-fotiek"}${fotky.length === 1 ? " jedna-fotka" : ""}${p.sek === "About" ? " o-mne" : ""}">
+    <section class="stranka detail${fotky.length ? "" : " bez-fotiek"}${fotky.length === 1 ? " jedna-fotka" : ""}${p.sek === "About" ? " o-mne" + (new URLSearchParams(location.search).get("about") === "c" ? " vpravo" : "") : ""}">
       <div class="popis">
         <div class="sek">${p.sek}</div>
         <h1>${bezp(p.nazov)}</h1>
@@ -202,6 +215,7 @@ function detail(p) {
         <button class="dalej" aria-label="Next">→</button>
       </div>
     </section>`;
+  document.documentElement.style.setProperty("--menu", $(".menu").offsetWidth + "px");
   document.title = `${p.nazov} — Marianna Jakubiková`;
   $(".info").onclick = () => {
     const o = $(".popis").classList.toggle("otvoreny");
