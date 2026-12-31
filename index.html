@@ -55,7 +55,7 @@ ul { list-style: none; }
 .popis .pod { color: var(--sivá); margin: -8px 0 12px; }
 .popis p { max-width: 34ch; }
 .popis p { white-space: pre-line; }
-.bez-fotiek .ram, .bez-fotiek .ovladanie { display: none; }
+.bez-fotiek .ram, .bez-fotiek .ovladanie, .jedna-fotka .ovladanie, .jedna-fotka .klik { display: none; }
 .popis p + p { margin-top: .8em; }
 .ovladanie { position: absolute; left: var(--pad); bottom: var(--pad); display: flex; gap: 18px; align-items: baseline; font-variant-numeric: tabular-nums; }
 .ovladanie button:hover { color: var(--sivá); }
@@ -82,8 +82,8 @@ ul { list-style: none; }
   .texty { display: none; }
   .popis.otvoreny { bottom: 54px; z-index: 3; background: var(--bg); overflow-y: auto; }
   .popis.otvoreny .texty { display: block; padding-top: 10px; }
-  .popis .sek, .bez-fotiek .info { display: none; }
-  .bez-fotiek .texty { display: block; padding-top: 6px; }
+  .popis .sek, .bez-fotiek .info, .o-mne .info { display: none; }
+  .bez-fotiek .texty, .o-mne .texty { display: block; padding-top: 6px; }
   .popis p { max-width: none; }
   .detail .ram { top: auto; bottom: 54px; transform: translateX(-50%); width: calc(100vw - 32px); height: 48vh; }
 }
@@ -173,7 +173,7 @@ function detail(p) {
   aktualna = { ...p, fotky }; index = 0;
   const text = p.text.split(/\n\s*\n/).filter(t => t.trim()).map(t => `<p>${bezp(t.trim())}</p>`).join("");
   obsah.innerHTML = `
-    <section class="stranka detail${fotky.length ? "" : " bez-fotiek"}">
+    <section class="stranka detail${fotky.length ? "" : " bez-fotiek"}${fotky.length === 1 ? " jedna-fotka" : ""}${p.sek === "About" ? " o-mne" : ""}">
       <div class="popis">
         <div class="sek">${p.sek}</div>
         <h1>${bezp(p.nazov)}</h1>
