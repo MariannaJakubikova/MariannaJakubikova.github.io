@@ -1,0 +1,50 @@
+# Nastavenie editora Pages CMS (app.pagescms.org)
+media:
+  - name: obrazky
+    label: Fotky
+    input: obrazky
+    output: obrazky
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+content:
+  - name: stranka
+    label: Stránka
+    type: file
+    path: obsah.json
+    operations: { delete: false }
+    fields:
+      - { name: uvod, label: Fotka na úvode, type: image }
+      - name: work
+        label: Work
+        type: object
+        description: Poradie prác v menu zmeníš presunutím riadkov.
+        list: { collapsible: { collapsed: true, summary: "{index}. {nazov}" } }
+        fields:
+          - { name: nazov, label: Názov, type: string, required: true }
+          - { name: pod, label: Podnadpis (nepovinný), type: string }
+          - { name: text, label: Text, type: text, description: Nový odsek oddeľ prázdnym riadkom. }
+          - name: fotky
+            label: Fotky
+            type: image
+            description: Fotky sa na webe listujú v tomto poradí. Web ich sám zmenší.
+            options: { multiple: true }
+      - name: exhibitions
+        label: Exhibitions
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {nazov}" } }
+        fields:
+          - { name: nazov, label: Názov, type: string, required: true }
+          - { name: pod, label: Podnadpis (nepovinný), type: string }
+          - { name: text, label: Text, type: text, description: Nový odsek oddeľ prázdnym riadkom. }
+          - name: fotky
+            label: Fotky
+            type: image
+            description: Fotky sa na webe listujú v tomto poradí. Web ich sám zmenší.
+            options: { multiple: true }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: text, label: Bio, type: text, description: Nový odsek oddeľ prázdnym riadkom. }
+          - { name: fotky, label: Fotky, type: image, options: { multiple: true } }

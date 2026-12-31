@@ -1,0 +1,24 @@
+# Po každom uložení zmenší fotky (max 2000 px) a zverejní stránku.
+name: Zverejniť web
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zmenšiť fotky
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          mkdir _web && cp -r index.html obsah.json obrazky _web/
+          find _web/obrazky -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
+            xargs -0 -r -P 4 -n 4 mogrify -auto-orient -resize '2000x2000>' +profile '!icc,*' -quality 85
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _web }
+      - id: pages
+        uses: actions/deploy-pages@v4

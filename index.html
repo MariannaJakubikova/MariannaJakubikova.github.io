@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marianna Jakubiková</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ PÍSMO ============
+   Archivo (Omnibus-Type), Google Fonts, licencia SIL OFL – zadarmo aj na web.
+   Rez Regular 400, 13 px, všetko verzálkami, prostrkanie 0.01 em.
+   Záloha, kým sa písmo načíta: Helvetica Neue, Arial. */
+:root { --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --size: 13px; --case: uppercase; --track: 0.01em; --nadpis: 1; --ink: #111; --sivá: #9a9a9a; --bg: #fff; --pad: 20px; --ease: cubic-bezier(.2,.8,.2,1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--size); line-height: 1.4; letter-spacing: var(--track); overflow: hidden; -webkit-font-smoothing: antialiased; }
+a, button { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left; }
+ul { list-style: none; }
+
+/* ============ HLAVIČKA ============ */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: var(--pad); text-transform: var(--case); }
+.menu { display: flex; align-items: flex-start; gap: 28px; }
+.sekcia { position: relative; }
+.sekcia > .stitok.aktivna { color: var(--sivá); }
+.stitok::after { content: " ↗"; display: inline-block; transition: transform .35s var(--ease); }
+.otvorena > .stitok::after { transform: rotate(90deg); }
+
+.zoznam { position: absolute; top: 100%; left: 0; width: max-content; white-space: nowrap; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.otvorena .zoznam { grid-template-rows: 1fr; }
+.zoznam > ul { background: var(--bg); padding-right: 12px; padding-bottom: 4px; overflow: hidden; padding-top: 0; transition: padding-top .4s var(--ease); }
+.otvorena .zoznam > ul { padding-top: 8px; }
+.zoznam li { opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .3s var(--ease); }
+.otvorena .zoznam li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 35ms); }
+.zoznam a { display: block; padding: 1px 0; }
+.zoznam a:hover, .meno:hover, .stitok:hover { color: var(--sivá); }
+.zoznam a.aktivna { color: var(--sivá); }
+.zoznam .pod { display: block; color: var(--sivá); }
+
+/* ============ STRÁNKY ============ */
+.stranka { position: fixed; inset: 0; }
+/* úvod: jedna fotka v strede, mierne nižšie */
+.uvod .ram { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); height: min(58vh, 70vw); aspect-ratio: 4 / 5; }
+
+/* detail práce: text vľavo, fotka v strede */
+.popis { position: absolute; left: var(--pad); top: 96px; width: min(27vw - var(--pad) - 20px, 300px); max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: none; }
+.info { display: none; text-transform: var(--case); }
+.stitok { white-space: nowrap; }
+.popis .sek { color: var(--sivá); text-transform: var(--case); margin-bottom: 18px; }
+.popis h1 { font-weight: 400; font-size: calc(var(--size) * var(--nadpis)); line-height: 1.15; text-transform: var(--case); margin-bottom: 12px; }
+.popis .pod { color: var(--sivá); margin: -8px 0 12px; }
+.popis p { max-width: 34ch; }
+.popis p { white-space: pre-line; }
+.bez-fotiek .ram, .bez-fotiek .ovladanie { display: none; }
+.popis p + p { margin-top: .8em; }
+.ovladanie { position: absolute; left: var(--pad); bottom: var(--pad); display: flex; gap: 18px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.ovladanie button:hover { color: var(--sivá); }
+.detail .ram { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); height: min(72vh, 110vw); width: min(46vw, 900px); }
+.detail .ram .snimka { width: 100%; height: 100%; display: flex; justify-content: center; }
+.detail .ram .snimka img { width: 100%; height: 100%; object-fit: contain; }
+.detail .ram .nahrada { width: auto; height: 100%; aspect-ratio: 4 / 5; max-width: 100%; }
+.klik { position: absolute; top: 0; bottom: 0; width: 50%; }
+.klik.vl { left: 0; cursor: w-resize; }
+.klik.vp { right: 0; cursor: e-resize; }
+
+.snimka { width: 100%; height: 100%; }
+.snimka img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nahrada { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 10px; color: #777; font-size: 11px; text-transform: none; letter-spacing: 0; font-family: var(--font); }
+
+/* ============ MOBIL ============ */
+@media (max-width: 720px) {
+  :root { --pad: 16px; }
+  .top { flex-direction: column; gap: 10px; }
+  .menu { gap: 22px; }
+  .uvod .ram { height: 52vh; top: 58%; }
+  .popis { top: 100px; width: auto; right: var(--pad); max-height: none; }
+  .info { display: block; color: var(--sivá); margin-top: -4px; }
+  .texty { display: none; }
+  .popis.otvoreny { bottom: 54px; z-index: 3; background: var(--bg); overflow-y: auto; }
+  .popis.otvoreny .texty { display: block; padding-top: 10px; }
+  .popis .sek, .bez-fotiek .info { display: none; }
+  .bez-fotiek .texty { display: block; padding-top: 6px; }
+  .popis p { max-width: none; }
+  .detail .ram { top: auto; bottom: 54px; transform: translateX(-50%); width: calc(100vw - 32px); height: 48vh; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="meno" href="#/">Marianna Jakubiková</a>
+  <nav class="menu">
+  <div class="sekcia" data-s="work"><button class="stitok">Work</button><div class="zoznam"><ul></ul></div></div>
+  <div class="sekcia" data-s="exhibitions"><button class="stitok">Exhibitions</button><div class="zoznam"><ul></ul></div></div>
+  <div class="sekcia" data-s="about"><a class="stitok" href="#/about">About</a></div>
+  </nav>
+</header>
+
+<main id="obsah"></main>
+
+
+<script type="module">
+const OBSAH = await nacitaj();
+const $ = (s, el = document) => el.querySelector(s);
+const obsah = $("#obsah");
+const sivé = ["#ececea", "#e2e1dd", "#d8d7d2", "#e8e6e1", "#dedcd6"];
+let aktualna = null, index = 0;
+
+// obsah je v obsah.json (upravuje sa cez Pages CMS); adresa práce vzniká z názvu
+async function nacitaj() {
+  const o = await (await fetch("obsah.json", { cache: "no-cache" })).json();
+  const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const uprav = p => ({ ...p, nazov: p.nazov || "Untitled", text: p.text || "", fotky: (p.fotky || []).filter(Boolean) });
+  for (const s of ["work", "exhibitions"]) o[s] = (o[s] || []).map(uprav).map(p => ({ ...p, slug: slug(p.nazov) }));
+  o.about = uprav(o.about || {});
+  return o;
+}
+const bezp = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+function snimkaHTML(src, i) {
+  return src
+    ? `<img src="${src}" alt="">`
+    : `<div class="nahrada" style="background:${sivé[i % sivé.length]}">foto ${i + 1}</div>`;
+}
+
+// menu
+for (const s of ["work", "exhibitions"]) {
+  const ul = $(`[data-s="${s}"] ul`);
+  ul.innerHTML = OBSAH[s].map((p, i) =>
+    `<li style="--i:${i}"><a href="#/${s}/${p.slug}" data-slug="${p.slug}">${bezp(p.nazov)}</a></li>`).join("");
+}
+document.querySelectorAll(".sekcia > button.stitok").forEach(b => {
+  b.addEventListener("click", () => {
+    const sek = b.parentElement, bola = sek.classList.contains("otvorena");
+    document.querySelectorAll(".sekcia").forEach(x => x.classList.remove("otvorena"));
+    if (!bola) sek.classList.add("otvorena");
+  });
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".sekcia")) document.querySelectorAll(".sekcia").forEach(x => x.classList.remove("otvorena"));
+});
+
+// stránky
+function render() {
+  const [, sek, slug] = location.hash.split("/");
+  document.querySelectorAll(".sekcia").forEach(x => x.classList.remove("otvorena"));
+  document.querySelectorAll(".stitok, .zoznam a").forEach(x => x.classList.remove("aktivna"));
+
+  if (sek === "about") {
+    $('[data-s="about"] .stitok').classList.add("aktivna");
+    return detail({ sek: "About", nazov: "Marianna Jakubiková", text: OBSAH.about.text, fotky: OBSAH.about.fotky });
+  }
+  if ((sek === "work" || sek === "exhibitions") && slug) {
+    const p = OBSAH[sek].find(x => x.slug === slug);
+    if (p) {
+      $(`[data-s="${sek}"] .stitok`).classList.add("aktivna");
+      $(`[data-s="${sek}"] a[data-slug="${slug}"]`).classList.add("aktivna");
+      return detail({ ...p, sek: sek === "work" ? "Work" : "Exhibitions" });
+    }
+  }
+  aktualna = null;
+  obsah.innerHTML = `<section class="stranka uvod"><div class="ram"><div class="snimka">${snimkaHTML(OBSAH.uvod, 0)}</div></div></section>`;
+  document.title = "Marianna Jakubiková";
+}
+
+function detail(p) {
+  const fotky = p.fotky;
+  aktualna = { ...p, fotky }; index = 0;
+  const text = p.text.split(/\n\s*\n/).filter(t => t.trim()).map(t => `<p>${bezp(t.trim())}</p>`).join("");
+  obsah.innerHTML = `
+    <section class="stranka detail${fotky.length ? "" : " bez-fotiek"}">
+      <div class="popis">
+        <div class="sek">${p.sek}</div>
+        <h1>${bezp(p.nazov)}</h1>
+        ${p.pod ? `<div class="pod">${bezp(p.pod)}</div>` : ""}
+        <button class="info">Info +</button>
+        <div class="texty">${text}</div>
+      </div>
+      <div class="ram">
+        <div class="snimka"></div>
+        <button class="klik vl" aria-label="Previous"></button>
+        <button class="klik vp" aria-label="Next"></button>
+      </div>
+      <div class="ovladanie">
+        <button class="spat" aria-label="Previous">←</button>
+        <span class="pocet"></span>
+        <button class="dalej" aria-label="Next">→</button>
+      </div>
+    </section>`;
+  document.title = `${p.nazov} — Marianna Jakubiková`;
+  $(".info").onclick = () => {
+    const o = $(".popis").classList.toggle("otvoreny");
+    $(".info").textContent = o ? "Close –" : "Info +";
+  };
+  $(".klik.vl").onclick = $(".spat").onclick = () => listuj(-1);
+  $(".klik.vp").onclick = $(".dalej").onclick = () => listuj(1);
+  if (fotky.length) ukaz(0);
+}
+
+function ukaz(smer) {
+  const n = aktualna.fotky.length, el = $(".detail .snimka");
+  el.innerHTML = snimkaHTML(aktualna.fotky[index], index);
+  $(".pocet").textContent = `${String(index + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+  if (smer && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    el.animate([{ opacity: 0, transform: `translateX(${smer * 14}px)` }, { opacity: 1, transform: "none" }],
+               { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+  const dalsia = aktualna.fotky[(index + 1) % n];
+  if (dalsia) new Image().src = dalsia;
+}
+function listuj(smer) {
+  if (!aktualna || aktualna.fotky.length < 2) return;
+  const n = aktualna.fotky.length;
+  index = (index + smer + n) % n;
+  ukaz(smer);
+}
+
+// klávesy a potiahnutie prstom
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") listuj(1);
+  if (e.key === "ArrowLeft") listuj(-1);
+  if (e.key === "Escape") document.querySelectorAll(".sekcia").forEach(x => x.classList.remove("otvorena"));
+});
+let tx = null;
+addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 40) listuj(dx < 0 ? 1 : -1);
+});
+
+
+addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
