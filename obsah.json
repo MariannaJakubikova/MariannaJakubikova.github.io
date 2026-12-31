@@ -3,14 +3,13 @@
   "work": [
     {
       "nazov": "Salu Family",
-      "pod": "",
       "text": "A cultural documentation project focused on Siapo (traditional tapa cloth) creation in Samoa, working closely with one of the last families practicing the art.",
       "fotky": [
+        "obrazky/salu-family/04.jpg",
+        "obrazky/salu-family/05.jpg",
         "obrazky/salu-family/01.jpg",
         "obrazky/salu-family/02.jpg",
         "obrazky/salu-family/03.jpg",
-        "obrazky/salu-family/04.jpg",
-        "obrazky/salu-family/05.jpg",
         "obrazky/salu-family/06.jpg",
         "obrazky/salu-family/07.jpg",
         "obrazky/salu-family/08.jpg"
@@ -18,7 +17,6 @@
     },
     {
       "nazov": "Tam ako vždy (Over there, as always)",
-      "pod": "",
       "text": "Tam ako vždy (Over there, as always) explores the passage of time through the familiar landscape of the artist’s childhood. Portraits of her childhood friends, all of whom have since moved away, are set against places that seem to have stood still. The series reflects on the contrast between changing lives and unchanging surroundings, and on the fate of the places left behind.",
       "fotky": [
         "obrazky/tam-ako-vzdy/01.jpg",
@@ -33,7 +31,6 @@
     },
     {
       "nazov": "Folklore",
-      "pod": "",
       "text": "This photo series explores the traditional Slovak kroj, a folk costume that varies across regions. The costumes are specific to the Trnava region and have been passed down through generations, carrying family histories and local identity.",
       "fotky": [
         "obrazky/folklore/01.jpg",
@@ -47,7 +44,6 @@
     },
     {
       "nazov": "Muse",
-      "pod": "",
       "text": "MUSE is an editorial series celebrating women who shape culture, challenge perspectives, and leave a lasting imprint on the world around them.\n\nThis series captures women with intention, presence, and quiet confidence.\n\nMUSE celebrates authenticity, individuality, and influence. Every portrait is designed to feel timeless like a modern archive of women whose stories deserve to be remembered.",
       "fotky": [
         "obrazky/muse/01.jpg",
@@ -70,7 +66,6 @@
     },
     {
       "nazov": "Te Ingo",
-      "pod": "",
       "text": "Tangata Whenua – The People of the Land is a documentary project centered on Māori matriarchy, following a family led by Te Ingo and her daughters. Through their stories, the project celebrates the strength of womanhood and offers an intimate representation of Māori culture and connection to land.",
       "fotky": [
         "obrazky/te-ingo/01.jpg",
@@ -89,12 +84,10 @@
     {
       "nazov": "Class of Fidelio",
       "pod": "Melkweg Expo, Amsterdam",
-      "text": "Opening: 15 January 2027, 17:00–21:00\nOn view: 16 January – 21 February 2027",
-      "fotky": []
+      "text": "Opening: 15 January 2027, 17:00–21:00\nOn view: 16 January – 21 February 2027"
     }
   ],
   "about": {
-    "text": "Marianna Jakubiková is a Slovak photographer and Visual Ethnography student currently based in the Netherlands.\n\nHer photographic interests lie in cultural diversity and personal identity. Through portraiture, she explores the relationship between people, traditions, and the places they come from.",
-    "fotky": []
+    "text": "Marianna Jakubiková is a Slovak photographer and Visual Ethnography student currently based in the Netherlands.\n\nHer photographic interests lie in cultural diversity and personal identity. Through portraiture, she explores the relationship between people, traditions, and the places they come from."
   }
 }
