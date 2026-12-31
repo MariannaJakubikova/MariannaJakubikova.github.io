@@ -65,6 +65,9 @@ ul { list-style: none; }
 .detail .ram .snimka { width: 100%; height: 100%; display: flex; justify-content: center; }
 .detail .ram .snimka img { width: 100%; height: 100%; object-fit: contain; }
 .detail .ram .nahrada { width: auto; height: 100%; aspect-ratio: 4 / 5; max-width: 100%; }
+/* About: malá fotka, hore v jednej línii s menom */
+.o-mne .ram { top: 128px; height: 34vh; transform: translateX(-50%); }
+.o-mne .snimka img { object-position: top; }
 .klik { position: absolute; top: 0; bottom: 0; width: 50%; }
 .klik.vl { left: 0; cursor: w-resize; }
 .klik.vp { right: 0; cursor: e-resize; }
@@ -88,6 +91,11 @@ ul { list-style: none; }
   .bez-fotiek .texty, .o-mne .texty { display: block; padding-top: 6px; }
   .popis p { max-width: none; }
   .detail .ram { top: auto; bottom: 54px; transform: translateX(-50%); width: calc(100vw - 32px); height: 48vh; }
+  /* About na mobile: malá fotka pod textom, zarovnaná vľavo */
+  .o-mne { padding: 100px var(--pad) var(--pad); overflow-y: auto; }
+  .o-mne .popis, .o-mne .ram { position: static; transform: none; width: auto; }
+  .o-mne .ram { height: 27vh; margin-top: 24px; }
+  .o-mne .snimka img { object-position: left top; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
