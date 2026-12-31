@@ -24,7 +24,10 @@ ul { list-style: none; }
 .menu { display: flex; align-items: flex-start; gap: 28px; }
 .sekcia { position: relative; }
 .sekcia > .stitok.aktivna { color: var(--sivá); }
-.stitok::after { content: " ↗"; display: inline-block; transition: transform .35s var(--ease); }
+/* šípka je nakreslená (SVG), nie znak ↗ – ten iPhone ukazuje ako emoji */
+.stitok::after { content: ""; display: inline-block; width: .72em; height: .72em; margin-left: .25em; background: currentColor; transition: transform .35s var(--ease);
+  --sipka: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M.8 9.2 9.2.8M3 .8h6.2V7'/%3E%3C/svg%3E");
+  -webkit-mask: var(--sipka) center / contain no-repeat; mask: var(--sipka) center / contain no-repeat; }
 .otvorena > .stitok::after { transform: rotate(90deg); }
 
 .zoznam { position: absolute; top: 100%; left: 0; width: max-content; white-space: nowrap; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
