@@ -53,7 +53,9 @@ ul { list-style: none; }
 .popis .sek { color: var(--sivá); text-transform: var(--case); margin-bottom: 18px; }
 .popis h1 { font-weight: 400; font-size: calc(var(--size) * var(--nadpis)); line-height: 1.15; text-transform: var(--case); margin-bottom: 12px; }
 .popis .pod { color: var(--sivá); margin: -8px 0 12px; }
-.popis p { max-width: 34ch; }
+/* odseky zarovnané z oboch strán, s delením slov; v úzkom stĺpci (stredne široké okno) vľavo, aby nevznikali diery */
+.popis p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 5 2 2; }
+@media (min-width: 721px) and (max-width: 1199px) { .popis p { text-align: left; -webkit-hyphens: manual; hyphens: manual; } }
 .popis p { white-space: pre-line; }
 .bez-fotiek .ram, .bez-fotiek .ovladanie, .jedna-fotka .ovladanie, .jedna-fotka .klik { display: none; }
 .popis p + p { margin-top: .8em; }
